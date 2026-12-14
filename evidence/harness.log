@@ -1,0 +1,17 @@
+case=fresh price=100 result=ACCEPT update
+case=stale last_update=500 close=2000 result=REJECT stale-or-future-timestamp
+case=non-increasing last_update=1000 stored=1000 result=REJECT non-increasing-update-time
+case=unauthorized result=REJECT unauthorized-updater
+case=inconsistent provider=provB result=REJECT inconsistent-provider-or-class
+case=median prices=[100, 101, 99, 10000, 102] median=101 result=ACCEPT median
+case=shrunk-manifest missing=['report.md'] result=ABORT before-regeneration
+case=manifest-tamper recorded=63fad691fa84485477879072745c4b36106ad2d80659a386b11984a1cbed4c10 actual=0c30278ebb916a330468139bda4b1bdf1aeff35a7e12876e6c2131e9739fbda3 result=ABORT before-regeneration
+result case=fresh final=ACCEPT update expected=ACCEPT update
+result case=inconsistent final=REJECT inconsistent-provider-or-class expected=REJECT inconsistent-provider-or-class
+result case=manifest-tamper final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=median final=ACCEPT median expected=ACCEPT median
+result case=non-increasing final=REJECT non-increasing-update-time expected=REJECT non-increasing-update-time
+result case=shrunk-manifest final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=stale final=REJECT stale-or-future-timestamp expected=REJECT stale-or-future-timestamp
+result case=unauthorized final=REJECT unauthorized-updater expected=REJECT unauthorized-updater
+harness=PASS
